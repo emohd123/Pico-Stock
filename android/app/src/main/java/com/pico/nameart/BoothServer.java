@@ -145,7 +145,7 @@ class BoothServer implements Runnable {
         }
 
         if (poster == null) {
-            byte[] body = page("<h1>Nothing yet</h1><p>Create your name art on the tablet, then scan again.</p>")
+            byte[] body = page("<h1>Nothing yet</h1><p>Create your dedication on the tablet, then scan again.</p>")
                     .getBytes(StandardCharsets.UTF_8);
             writeHead(out, "200 OK", "text/html; charset=utf-8", body.length, null);
             out.write(body);
@@ -158,7 +158,7 @@ class BoothServer implements Runnable {
             out.write(poster);
         } else {
             byte[] body = page(
-                    "<h1>Your name art</h1>"
+                    "<h1>Your dedication</h1>"
                             + "<img src=\"/view.jpg?t=" + System.currentTimeMillis() + "\" alt=\"Your poster\">"
                             + "<a class=\"btn\" href=\"/poster.jpg\" download>Download</a>"
                             + "<p class=\"hint\">Scanned after someone else? Reload to get the newest poster.</p>")
@@ -229,7 +229,7 @@ class BoothServer implements Runnable {
     private String page(String body) {
         return "<!doctype html><html><head><meta charset=\"utf-8\">"
                 + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
-                + "<title>Your name art</title><style>"
+                + "<title>Your dedication</title><style>"
                 + "body{margin:0;padding:22px;background:#f7f1e6;color:#153e2e;"
                 + "font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;text-align:center}"
                 + "h1{font-size:22px;font-weight:600;margin:6px 0 16px}"

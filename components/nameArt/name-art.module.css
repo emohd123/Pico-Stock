@@ -8,7 +8,8 @@
 .poster{position:relative;width:100%;aspect-ratio:1/2;overflow:hidden;isolation:isolate;background:#f0e5d3;box-shadow:0 14px 60px #674c2a20}
 .background,.resultLayer,.namePreview{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .namePreview{overflow:visible}
-.resultLayer{clip-path:inset(25% 3% 33% 3%)}
+/* The band comes from the design (NamePoster sets it), so the reveal moves the lettering only. */
+.resultLayer{clip-path:inset(var(--na-top,16%) 3% var(--na-bottom,56%) 3%)}
 .poster[data-motion='reveal'] .resultLayer{animation:engravedReveal 1s cubic-bezier(.2,.75,.25,1) both}
 .poster[data-motion='gentle'] .resultLayer{animation:softReveal 1.2s ease both}
 .poster[data-drift='true']::after{content:'';position:absolute;inset:5%;pointer-events:none;background:radial-gradient(circle at 30% 50%,#d4ab5950 0 2px,transparent 4px),radial-gradient(circle at 70% 55%,#d4ab5940 0 2px,transparent 4px);animation:pearlFloat 8s ease-in-out infinite}
@@ -39,7 +40,7 @@
   aspect-ratio:1/2;height:min(100dvh,200vw);overflow:hidden;background:#0d1533}
 /* The idle plate: the National Day key artwork, full bleed. It is a finished composition, so it
    is shown whole rather than washed or blurred the way a guest backdrop is. */
-.screenIdle{position:absolute;inset:0;background:url('/name-art/idle-national-day.webp') center/100% 100% no-repeat #0d1533}
+.screenIdle{position:absolute;inset:0;background:url('/name-art/idle-uae.webp') center/100% 100% no-repeat #0d1533}
 .screenWash{position:absolute;inset:-35px;background-size:cover;background-position:center;filter:blur(25px);opacity:.6}
 /* The selfie countdown on the big screen, in step with the booth tablet. Sized in the stage's
    own units so it scales with the panel whatever the laptop's resolution, and kept to the

@@ -3,7 +3,8 @@ import { randomInt, randomUUID } from 'node:crypto';
 import QRCode from 'qrcode';
 import { getAdminCookieName, verifyAdminSessionToken } from '@/lib/adminAuth';
 import { db, checked, hash, secret, fail, rate, bucket } from '@/lib/picoAi/core';
-import { NAME_ART_DEFAULTS, NAME_ART_BACKGROUNDS, NAME_ART_SELFIE, NAME_ART_REPORT, cleanGuestName } from '@/lib/nameArt/config';
+import { NAME_ART_DEFAULTS, NAME_ART_BACKGROUNDS, NAME_ART_SELFIE, NAME_ART_REPORT, cleanDedication } from '@/lib/nameArt/config';
+import { nameArtDedicationIsClean } from '@/lib/nameArt/profanity';
 import { renderNameArt } from '@/lib/nameArt/render';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -23,7 +24,13 @@ async function list(prefix) {
     if (page.length < 1000) return rows;
   }
 }
-async function settings() { return { ...NAME_ART_DEFAULTS, ...await read('name-art:settings') }; }
+/* Stored settings outlive an edition: a backdrop saved for an earlier event is no longer in
+   the list, so it falls back to the current default instead of failing every poster. */
+async function settings() {
+  const stored = { ...NAME_ART_DEFAULTS, ...await read('name-art:settings') };
+  if (!NAME_ART_BACKGROUNDS.some(item => item.id === stored.background)) stored.background = NAME_ART_DEFAULTS.background;
+  return stored;
+}
 async function body(request) {
   const text = await request.text(); if (text.length > 4096) fail('Request too large', 413);
   try { return JSON.parse(text); } catch { fail('Invalid request'); }
@@ -175,7 +182,7 @@ async function handler(request, { params }) {
       if (p[2] === 'image' || p[2] === 'download') {
         const {data,error} = await db().storage.from(bucket).download(`name-art/${job.id}.jpg`);
         if (error) fail('Poster unavailable',503);
-        return new Response(await data.arrayBuffer(), { headers:{...headers,'Content-Type':'image/jpeg',...(p[2]==='download'?{'Content-Disposition':'attachment; filename="My-National-Day-Name.jpg"'}:{})} });
+        return new Response(await data.arrayBuffer(), { headers:{...headers,'Content-Type':'image/jpeg',...(p[2]==='download'?{'Content-Disposition':'attachment; filename="UAE-National-Day-Dedication.jpg"'}:{})} });
       }
       if (p[2] === 'qr') {
         const url = `${new URL(request.url).origin}/name-art/p/${p[1]}`;
@@ -199,8 +206,9 @@ async function handler(request, { params }) {
       const config = await settings();
       if (!b.code || String(b.code) !== String(config.pairingCode)) fail('Not found', 404);
       if (config.paused) fail('The experience is paused', 409);
-      const name = cleanGuestName(b.name);
-      if (!name) fail('Enter a name up to 30 letters');
+      const name = cleanDedication(b.name);
+      if (!name) fail('Enter a dedication up to 60 characters');
+      if (!nameArtDedicationIsClean(name)) fail('Please write a dedication that can be shown on the screen');
       if (!NAME_ART_BACKGROUNDS.some(item => item.id === b.background)) fail('Choose one of the National Day designs');
       if (!/^[a-f0-9-]{36}$/i.test(b.requestId || '')) fail('Missing request id');
 
@@ -236,9 +244,10 @@ async function handler(request, { params }) {
     const device = await paired(request);
     if (p[0] === 'bootstrap' && method === 'GET') return json({ device:{role:device.role,label:device.label},settings:await settings() });
     if (p[0] === 'jobs' && method === 'POST') {
-      if (device.role !== 'tablet') fail('Use the paired iPad to enter a name',403);
-      const b = await body(request), name = cleanGuestName(b.name);
-      if (!name || b.accepted !== true || !/^[a-f0-9-]{36}$/i.test(b.requestId || '')) fail('Enter a name up to 30 letters and confirm it may appear on screen');
+      if (device.role !== 'tablet') fail('Use the paired iPad to write a dedication',403);
+      const b = await body(request), name = cleanDedication(b.name);
+      if (!name || b.accepted !== true || !/^[a-f0-9-]{36}$/i.test(b.requestId || '')) fail('Enter a dedication up to 60 characters and confirm it may appear on screen');
+      if (!nameArtDedicationIsClean(name)) fail('Please write a dedication that can be shown on the screen');
       // The guest picks the backdrop; it is baked into the rendered poster, so it must be chosen before generating.
       if (!NAME_ART_BACKGROUNDS.some(item => item.id === b.background)) fail('Choose one of the National Day designs');
       const id = hash(`${device.id}:${b.requestId}`).slice(0,32), key = `name-art:job:${id}`, existing = await read(key);

@@ -106,15 +106,15 @@ export default function NameArtReport() {
       </div>
 
       <header className={styles.hero}>
-        <span className={`${styles.eyebrow} brand-tick`}>Name Art experience</span>
-        <h1 className={styles.title}>Name Art — <span>live report</span></h1>
+        <span className={`${styles.eyebrow} brand-tick`}>Dedication poster experience</span>
+        <h1 className={styles.title}>Dedications — <span>live report</span></h1>
         <p className={styles.event}><b>{NAME_ART_REPORT.event}</b> · {NAME_ART_REPORT.venue}</p>
-        {stats?.liveNow && <div className={styles.onWall}><b />A guest’s name is on the big screen right now</div>}
+        {stats?.liveNow && <div className={styles.onWall}><b />A guest’s dedication is on the big screen right now</div>}
       </header>
 
       <section className={styles.kpis} aria-label="Headline numbers">
         <Kpi label="Posters created" value={stats?.total} note={`since ${dayLabel(NAME_ART_REPORT.from)}`} />
-        <Kpi label="Shown on the LED wall" value={stats?.onWall} note={stats && stats.total ? `${Math.round(stats.onWall / stats.total * 100)}% of all posters` : 'names that reached the wall'} />
+        <Kpi label="Shown on the LED wall" value={stats?.onWall} note={stats && stats.total ? `${Math.round(stats.onWall / stats.total * 100)}% of all posters` : 'dedications that reached the wall'} />
         <Kpi label="Created today" value={stats?.today} note={isToday ? dayLabel(stats.todayDate) : 'today'} />
         <Kpi label="Busiest hour today" text={peakHour != null ? hourLabel(peakHour) : '—'} note={peakHour != null ? `${peak} poster${peak === 1 ? '' : 's'} in that hour` : 'waiting for the first guest'} />
       </section>
@@ -127,7 +127,7 @@ export default function NameArtReport() {
         </p>
         <div className={`${styles.panel} brand-corners`}>
           <div className={styles.chart} role="img" aria-label={`Posters per hour today; busiest ${peakHour != null ? hourLabel(peakHour) : 'none yet'}`}>
-            <div className={styles.bandZone} style={{ left: `${band.from / 24 * 100}%`, width: `${(band.to - band.from) / 24 * 100}%` }}><em>Live band</em></div>
+            {band.to > band.from && <div className={styles.bandZone} style={{ left: `${band.from / 24 * 100}%`, width: `${(band.to - band.from) / 24 * 100}%` }}><em>Live band</em></div>}
             {byHour.map((count, hour) => <div key={hour} className={styles.col} data-empty={!count} data-now={hour === current && !!stats}>
               <div className={styles.track}>
                 <span className={styles.count}>{count || ''}</span>
@@ -138,7 +138,7 @@ export default function NameArtReport() {
           </div>
           <div className={styles.legend}>
             <span><b style={{ background: 'linear-gradient(#6AD1E3,#00C7B1)' }} />Posters created</span>
-            <span><b style={{ background: 'rgba(255,130,0,.2)', border: '1px dashed #FF8200' }} />Live band, {hourLabel(band.from)}–{hourLabel(band.to)}</span>
+            {band.to > band.from && <span><b style={{ background: 'rgba(255,130,0,.2)', border: '1px dashed #FF8200' }} />Live band, {hourLabel(band.from)}–{hourLabel(band.to)}</span>}
             <span><b style={{ background: 'transparent', boxShadow: '0 0 0 2px #6AD1E3' }} />Current hour</span>
           </div>
           {stats?.byDay?.length > 1 && <div className={styles.days}>
@@ -149,7 +149,7 @@ export default function NameArtReport() {
 
       <Reveal className={styles.section}>
         <h2 className={styles.h2}>Designs guests chose</h2>
-        <p className={styles.sub}>Each guest picks one of four backdrops drawn from the campaign’s artwork.</p>
+        <p className={styles.sub}>Each guest picks one of four UAE National Day backdrops for their dedication.</p>
         <div className={styles.designs}>
           {NAME_ART_BACKGROUNDS.map(design => {
             const count = stats?.byDesign?.[design.id] || 0, share = designTotal ? Math.round(count / designTotal * 100) : 0;
@@ -169,7 +169,7 @@ export default function NameArtReport() {
         </div>
         <div className={styles.notes}>
           <span><strong>Live data</strong> — refreshes every 10 seconds. Counting from {dayLabel(NAME_ART_REPORT.from)}, Bahrain time.</span>
-          <span>Guest names are never shown in this report. Posters are deleted after 48 hours.</span>
+          <span>Guest dedications are never shown in this report. Posters are deleted after 48 hours.</span>
         </div>
       </footer>
     </div>

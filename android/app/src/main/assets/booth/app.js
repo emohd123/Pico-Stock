@@ -1,19 +1,27 @@
 'use strict';
 /*
- * Offline Name Art booth.
+ * Offline Name Art booth - UAE National Day edition ("Dedicated to").
  *
  * The poster is rendered here on the device, using the same geometry and colours as the
  * server renderer in lib/nameArt/render.js, so an offline poster is indistinguishable from
  * one the website produced. Nothing here needs a network.
  */
 
-// centre/width are fractions of the canvas: where the name sits and how wide it may run.
+/* Guests write a dedication rather than a name.
+
+   top/bottom are the band of the poster the dedication is set in and width how wide it may
+   run, all as fractions of the canvas. The greeting at the head of the artwork is part of
+   the image. Keep this list in step with NAME_ART_BACKGROUNDS in lib/nameArt/config.js: the
+   website refuses a poster whose design id it does not know. */
 var DESIGNS = [
-  { id: 'gateway', name: 'Two shores',      src: 'img/gateway.webp', centre: 0.394, width: 0.80 },
-  { id: 'arch2',   name: 'Heritage arch',   src: 'img/arch2.webp',   centre: 0.445, width: 0.46 },
-  { id: 'shore',   name: 'Shared skyline',  src: 'img/shore.webp',   centre: 0.486, width: 0.68 },
-  { id: 'waves',   name: 'Gulf waves',      src: 'img/waves.webp',   centre: 0.486, width: 0.70 }
+  { id: 'uae',        name: 'Two shores',      src: 'img/uae.webp',        top: 0.185, bottom: 0.415, width: 0.82 },
+  { id: 'uae-frame',  name: 'Dubai Frame',     src: 'img/uae-frame.webp',  top: 0.185, bottom: 0.45,  width: 0.82 },
+  { id: 'uae-desert', name: 'Desert heritage', src: 'img/uae-desert.webp', top: 0.185, bottom: 0.45,  width: 0.82 },
+  { id: 'uae-dhow',   name: 'Gulf dhow',       src: 'img/uae-dhow.webp',   top: 0.185, bottom: 0.45,  width: 0.82 }
 ];
+// These match NAME_ART_DEDICATION in lib/nameArt/config.js.
+var MAX_CHARS = 60, MAX_LINES = 3;
+var LABEL = { ar: 'إهداء إلى', en: 'DEDICATED TO' };
 // The poster is 1:2, the shape of the LED panel, so it fills the screen edge to edge
 // instead of leaving bands above and below it.
 var W = 1536, H = 3072, IDLE_RESET_MS = 90000;
@@ -21,10 +29,10 @@ var W = 1536, H = 3072, IDLE_RESET_MS = 90000;
 // The render itself takes well under a second. The booth deliberately holds the moment so the
 // guest watches their name resolve, rather than having it appear before they have looked up.
 var GENERATE_MS = 3000;
-var SCREEN_STEP = { en: 'Putting your name on the big screen…', ar: 'نضع اسمك على الشاشة…' };
+var SCREEN_STEP = { en: 'Putting your dedication on the big screen…', ar: 'نضع إهداءك على الشاشة…' };
 var STEPS = [
   { at: 0,    en: 'Preparing your design…',      ar: 'نجهّز تصميمك…' },
-  { at: 800,  en: 'Setting your name in gold…',  ar: 'نكتب اسمك بالذهب…' },
+  { at: 800,  en: 'Setting your words in gold…',  ar: 'نكتب إهداءك بالذهب…' },
   { at: 1700, en: 'Engraving the lettering…',    ar: 'ننقش الحروف…' },
   { at: 2500, en: 'Almost ready…',               ar: 'اقتربنا…' }
 ];
@@ -34,12 +42,13 @@ var STEPS = [
    take the selfie with the band instead. Bahrain keeps UTC+3 all year, with no daylight
    saving, so the window is worked out from UTC and does not depend on the tablet's zone. */
 // These match NAME_ART_SELFIE in lib/nameArt/config.js, which the big screen counts from.
-var SELFIE_SECONDS = 5, BAND_FROM = 14, BAND_TO = 17;
+// No band window is set for this event: equal hours switch the band prompt off.
+var SELFIE_SECONDS = 5, BAND_FROM = 0, BAND_TO = 0;
 var SELFIE = {
-  name: { kicker: 'YOUR NAME IS ON THE BIG SCREEN', kickerAr: 'اسمك على الشاشة الكبيرة',
-          target: 'with your name!', ar: 'التقط سيلفي مع اسمك!',
+  name: { kicker: 'YOUR DEDICATION IS ON THE BIG SCREEN', kickerAr: 'إهداؤك على الشاشة الكبيرة',
+          target: 'with your dedication!', ar: 'التقط سيلفي مع إهدائك!',
           turn: 'Turn around \u2014 it\u2019s behind you',
-          chips: [['Turn around', 'استدر'], ['Find your name', 'ابحث عن اسمك'], ['Snap!', 'التقط!']],
+          chips: [['Turn around', 'استدر'], ['Find your dedication', 'ابحث عن إهدائك'], ['Snap!', 'التقط!']],
           fx: ['\u2726', '\u2727', '\u2605', '\u2764'] },
   band: { kicker: 'THE BAND IS LIVE RIGHT NOW', kickerAr: 'الفرقة على المسرح الآن',
           target: 'with the band!', ar: 'التقط سيلفي مع الفرقة!',
@@ -60,11 +69,11 @@ function bandIsOn() {
    halves of the pairing are visible before the guest commits. All SIL OFL - see font/. */
 var SCRIPTS = [
   { id: 'ornate',   face: 'CalliOrnate',   latin: 'LatinOrnate',   latinWeight: '700',
-    label: 'ORNATE',   sample: 'اسمك' },
+    label: 'ORNATE',   sample: 'إهداء' },
   { id: 'classic',  face: 'CalliClassic',  latin: 'NameArtSerif',  latinWeight: '600',
-    label: 'CLASSIC',  sample: 'اسمك' },
+    label: 'CLASSIC',  sample: 'إهداء' },
   { id: 'delicate', face: 'CalliDelicate', latin: 'LatinDelicate', latinWeight: '400',
-    label: 'DELICATE', sample: 'اسمك' }
+    label: 'DELICATE', sample: 'إهداء' }
 ];
 
 var $ = function (id) { return document.getElementById(id); };
@@ -72,10 +81,13 @@ var chosen = DESIGNS[0], script = SCRIPTS[0], idleTimer = null, stepTimers = [];
 // Bumped on every reset, so a countdown or a QR still arriving for the last guest is dropped.
 var session = 0, selfieTimer = null, fxTimer = null;
 
-function cleanGuestName(value) {
+/* A dedication is free text, so it is held to a short line of letters, digits and plain
+   punctuation: nothing the poster's faces cannot draw, and nothing longer than fits. */
+function cleanDedication(value) {
   if (typeof value !== 'string') return '';
-  var name = value.normalize('NFC').trim().replace(/\s+/g, ' ');
-  return /^[\p{L}\p{M}][\p{L}\p{M} '’-]{0,29}$/u.test(name) ? name : '';
+  var text = value.normalize('NFC').trim().replace(/\s+/g, ' ');
+  if (text.length > MAX_CHARS || !/\p{L}/u.test(text)) return '';
+  return /^[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N} '\u2019\-.,\u060C!&]*$/u.test(text) ? text : '';
 }
 
 function loadImage(src) {
@@ -88,59 +100,94 @@ function loadImage(src) {
 }
 
 /* Mirrors renderNameArt(): backdrop, shrink-to-fit, gold stroke, then the emerald gradient fill. */
-/* The name block.
+/* The dedication block.
 
    `image` may be null, which draws the lettering alone on a transparent canvas. The preview
    uses that so the backdrop can sit in its own <img> underneath and the lettering can be
    masked on its own for the writing reveal. The saved file is always drawn with the
    background in the same call, so the two can never drift apart.
 
-   Two lines: what the guest typed, and their name in Arabic calligraphy when we are sure of
-   it. An unknown name is simply one line. */
-function drawPoster(ctx, image, rawName, design) {
+   A small "Dedicated to" label between two gold rules, then what the guest wrote on up to
+   three lines, shrunk until it sits inside the design's band. The label follows the script
+   the guest typed in. */
+function drawPoster(ctx, image, rawText, design) {
   ctx.clearRect(0, 0, W, H);
   if (image) ctx.drawImage(image, 0, 0, W, H);
-  if (!rawName) return;
+  if (!rawText) return;
 
-  var typedArabic = /\p{Script=Arabic}/u.test(rawName);
-  var entry = window.NameTable ? window.NameTable.lookup(rawName) : null;
+  var arabic = /\p{Script=Arabic}/u.test(rawText);
+  var face = arabic ? 'calligraphy' : 'latin';
+  var text = arabic ? rawText : rawText.toLocaleUpperCase('en');
+  var label = arabic ? LABEL.ar : LABEL.en;
+  var labelSize = arabic ? 124 : 72, gap = arabic ? 30 : 46;
+  // The Arabic hands swing well below the baseline, so they are given more room per line.
+  var leading = arabic ? 1.36 : 1.24;
+  var top = H * design.top, bottom = H * design.bottom, maxWidth = W * design.width;
 
-  var lines = [];
-  lines.push(typedArabic
-    ? { text: rawName, face: 'calligraphy', size: 250 }
-    : { text: rawName.toLocaleUpperCase('en'), face: 'latin', size: 210 });
-  if (!typedArabic && entry) lines.push({ text: entry.ar, face: 'calligraphy', size: 158 });
+  var size = arabic ? 236 : 178, lines;
+  for (;;) {
+    ctx.font = faceFont(face, size);
+    lines = wrapWords(ctx, text.split(' '), maxWidth);
+    var widest = 0;
+    for (var i = 0; i < lines.length; i++) widest = Math.max(widest, ctx.measureText(lines[i]).width);
+    var tall = labelSize + gap + lines.length * size * leading;
+    if ((lines.length <= MAX_LINES && widest <= maxWidth && tall <= bottom - top) || size <= 24) break;
+    size -= 4;
+  }
 
-  lines.forEach(function (line, index) {
-    ctx.font = faceFont(line.face, line.size);
-    while (ctx.measureText(line.text).width > W * design.width && line.size > 40) {
-      line.size -= 2;
-      ctx.font = faceFont(line.face, line.size);
-    }
-    // Ruqaa swings well below the baseline, so it is given more room than the Latin face.
-    line.height = line.size * (line.face === 'calligraphy' ? 1.02 : 0.76);
-    line.lead = index === 0 ? 0 : line.size * 0.40;
-  });
-
-  var total = lines.reduce(function (sum, line) { return sum + line.height + line.lead; }, 0);
+  var lineHeight = size * leading;
+  var y = (top + bottom) / 2 - (labelSize + gap + lines.length * lineHeight) / 2;
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
+  ctx.direction = arabic ? 'rtl' : 'ltr';
 
-  var y = H * design.centre - total / 2;
-  lines.forEach(function (line) {
-    y += line.lead + line.height / 2;
-    ctx.font = faceFont(line.face, line.size);
-    ctx.direction = line.face === 'calligraphy' ? 'rtl' : 'ltr';
-    drawEngraved(ctx, line.text, W / 2, y, line.size);
-    y += line.height / 2;
+  drawLabel(ctx, label, face, labelSize, y + labelSize / 2);
+  y += labelSize + gap;
+
+  ctx.font = faceFont(face, size);
+  lines.forEach(function (line, index) {
+    drawEngraved(ctx, line, W / 2, y + lineHeight * (index + 0.5), size);
   });
 }
 
+/* Greedy wrap: a word goes on the current line while it fits. A single word wider than the
+   line stays whole - the caller shrinks the type until it fits. */
+function wrapWords(ctx, words, maxWidth) {
+  var lines = [], current = '';
+  words.forEach(function (word) {
+    var trial = current ? current + ' ' + word : word;
+    if (!current || ctx.measureText(trial).width <= maxWidth) current = trial;
+    else { lines.push(current); current = word; }
+  });
+  if (current) lines.push(current);
+  return lines;
+}
+
+/* The label is quiet on purpose: antique gold, no engraving, a short rule either side. */
+function drawLabel(ctx, label, face, size, y) {
+  ctx.font = faceFont(face, size);
+  var half = ctx.measureText(label).width / 2;
+  ctx.shadowColor = '#44301855'; ctx.shadowBlur = 4; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 3;
+  ctx.fillStyle = '#9a7430';
+  ctx.fillText(label, W / 2, y);
+  ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.strokeStyle = '#b8924a';
+  ctx.lineWidth = 3;
+  [-1, 1].forEach(function (side) {
+    ctx.beginPath();
+    ctx.moveTo(W / 2 + side * (half + 44), y + 4);
+    ctx.lineTo(W / 2 + side * (half + 194), y + 4);
+    ctx.stroke();
+  });
+}
+
+// Each face falls back to its partner, so a dedication that mixes scripts is still drawn in
+// the chosen pair rather than in a system font.
 function faceFont(face, size) {
-  if (face === 'calligraphy') return '400 ' + size + 'px ' + script.face;
-  return script.latinWeight + ' ' + size + 'px ' + script.latin;
+  if (face === 'calligraphy') return '400 ' + size + 'px ' + script.face + ', ' + script.latin;
+  return script.latinWeight + ' ' + size + 'px ' + script.latin + ', ' + script.face;
 }
 
 /* Gold edge over a deep green fill - the same treatment the server renderer uses. */
@@ -212,7 +259,7 @@ function refreshPreview() {
   $('bg').src = chosen.src;
   // Screened, not merely well-formed: a blocked word must never reach the preview either.
   // The tablet faces the queue, so drawing it there would defeat the point of refusing it.
-  drawPoster(pctx, null, nameIsUsable($('name').value) || '', chosen);
+  drawPoster(pctx, null, dedicationIsUsable($('name').value) || '', chosen);
 }
 
 function touch() {
@@ -255,24 +302,56 @@ function reset() {
 
 /* A blocked name is refused quietly. The guest is told the name cannot be used, not which
    rule caught it, so the screening does not become a game to beat. */
-var NAME_HINT = 'Please enter the name you would like on your poster.';
+var NAME_HINT = 'Please write a dedication that can be shown on the big screen.';
 
 function screener() {
   return window.NameArtProfanity || null;
 }
 
-/* Returns the name to use, or '' when it is malformed or not fit for a public screen. */
-function nameIsUsable(raw) {
-  var name = cleanGuestName(raw);
-  if (!name) return '';
+/* Returns the dedication to use, or '' when it is malformed or not fit for a public screen. */
+function dedicationIsUsable(raw) {
+  var text = cleanDedication(raw);
+  if (!text) return '';
+  return dedicationIsClean(text) ? text : '';
+}
+
+/* The screener was written for single names, so a dedication is screened word by word. Runs
+   of one- and two-letter words are also screened joined together, which is how a blocked
+   word gets spelled out with spaces. A token with no letters in it - a year, a number - has
+   nothing to screen and is passed over rather than refused.
+
+   SAFE_WORDS are ordinary words the name screener folds onto a blocked one ("kiss" loses its
+   double letter and lands on a blocked spelling); they are let through only as typed.
+   SHORT_WORDS are everyday one- and two-letter words: a run made only of these is a phrase
+   ("an Al Ain fan"), not a word being spelled out, so it is not joined. An Arabic word is
+   also screened without its leading "ال", so the article does not carry a blocked word past. */
+var SAFE_WORDS = ['as', 'kiss'];
+var SHORT_WORDS = ['a', 'i', 'an', 'al', 'el', 'as', 'at', 'be', 'by', 'do', 'go', 'he', 'in', 'is', 'it',
+                   'me', 'my', 'no', 'of', 'on', 'or', 'so', 'to', 'up', 'us', 'we', 'ya', 'bu', 'um'];
+
+function dedicationIsClean(text) {
   var guard = screener();
-  if (guard && !guard.isClean(name)) return '';
-  return name;
+  if (!guard) return true;
+  var refused = function (word) { return guard.normalise(word) && !guard.isClean(word); };
+  var words = text.split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+  for (var i = 0; i < words.length; i++) {
+    var word = words[i], lower = word.toLowerCase();
+    if (SAFE_WORDS.indexOf(lower) === -1 && (refused(word) || refused(word.replace(/^ال/, '')))) return false;
+
+    var joined = word, everyday = SHORT_WORDS.indexOf(lower) !== -1;
+    for (var j = i + 1; j < words.length && j < i + 6; j++) {
+      if (words[j].length > 2 || words[j - 1].length > 2) break;
+      joined += words[j];
+      everyday = everyday && SHORT_WORDS.indexOf(words[j].toLowerCase()) !== -1;
+      if (!everyday && refused(joined)) return false;
+    }
+  }
+  return true;
 }
 
 function validate() {
-  var formatted = cleanGuestName($('name').value);
-  var usable = nameIsUsable($('name').value);
+  var formatted = cleanDedication($('name').value);
+  var usable = dedicationIsUsable($('name').value);
   var box = $('err');
   $('create').disabled = !usable;
 
@@ -481,7 +560,7 @@ function wait(ms) {
 
 async function create() {
   // Re-screened here as well: validate() guards the button, this guards the render.
-  var name = nameIsUsable($('name').value);
+  var name = dedicationIsUsable($('name').value);
   if (!name) { validate(); return; }
   $('create').disabled = true;
   $('err').hidden = true;
@@ -514,7 +593,7 @@ async function create() {
 
     var stamp = new Date();
     var pad = function (n) { return String(n).padStart(2, '0'); };
-    var file = 'NameArt-' + name.replace(/[^\p{L}\p{M}]+/gu, '-') + '-' +
+    var file = 'Dedication-' + name.replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').slice(0, 40) + '-' +
       stamp.getFullYear() + pad(stamp.getMonth() + 1) + pad(stamp.getDate()) + '-' +
       pad(stamp.getHours()) + pad(stamp.getMinutes()) + pad(stamp.getSeconds()) + '.jpg';
 
@@ -600,6 +679,8 @@ function primeFonts() {
 }
 
 buildDesignPicker();
+// A single design leaves nothing to choose, so the picker and its heading would stay out of the way.
+if (DESIGNS.length < 2) { $('designs').hidden = true; $('designsLabel').hidden = true; }
 buildScriptPicker();
 primeFonts();
 validate();

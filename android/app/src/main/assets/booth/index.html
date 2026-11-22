@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Name Art</title>
+<title>Dedication - UAE National Day</title>
 <style>
 @font-face{font-family:NameArtSerif;src:url('font/Cinzel.ttf') format('truetype');font-weight:600;font-display:block}
 @font-face{font-family:NameArtArabic;src:url('font/NotoSansArabic-Bold.ttf') format('truetype');font-weight:700;font-display:block}
@@ -63,7 +63,7 @@ h1{font-family:NameArtSerif,Georgia,serif;font-size:clamp(28px,3.1vw,45px);font-
 p{font-size:15px;line-height:1.6;margin:0;color:#b2c6e0}
 .ar{font-family:NameArtArabic,Arial,sans-serif}
 label.field{display:flex;flex-direction:column;gap:9px;font-size:13px;font-weight:600}
-input[type=text]{height:68px;padding:12px 18px;border:2px solid var(--green);border-radius:6px;background:var(--panel);color:var(--cream);font-size:26px;outline-offset:4px}
+input[type=text]{height:68px;padding:12px 18px;border:2px solid var(--green);border-radius:6px;background:var(--panel);color:var(--cream);font-size:22px;outline-offset:4px}
 input[type=text]::placeholder{color:#8ca2c2}
 .inputRow{display:flex;gap:16px;align-items:flex-start}
 .inputRow input{flex:1;min-width:0}
@@ -179,27 +179,27 @@ body.bandMode .poster.live{animation-name:liveGlowBand}
   </div>
 
   <section class="panel" id="formPanel">
-    <span class="eyebrow">A NAME. A MEMORY.</span>
+    <span class="eyebrow">A DEDICATION. A MEMORY.</span>
     <h1>Make this<br>moment yours.</h1>
-    <p class="ar" dir="rtl">اكتب اسمك وشاهد بطاقتك</p>
-    <label class="field">Your first name / الاسم
+    <p class="ar" dir="rtl">اكتب إهداءك وشاهده على الشاشة</p>
+    <label class="field">Dedicated to / إهداء إلى
       <span class="inputRow">
-        <input id="name" type="text" maxlength="30" placeholder="Faisal / فيصل" dir="auto" autocomplete="off" spellcheck="false">
-        <img class="flag" src="img/flag.webp" alt="Flag of the Kingdom of Saudi Arabia">
+        <input id="name" type="text" maxlength="60" placeholder="My mother / أمي الغالية" dir="auto" autocomplete="off" spellcheck="false">
+        <img class="flag" src="img/flag.webp" alt="Flag of the United Arab Emirates">
       </span>
     </label>
-    <span class="eyebrow">CHOOSE YOUR DESIGN · اختر التصميم</span>
+    <span class="eyebrow" id="designsLabel">CHOOSE YOUR DESIGN · اختر التصميم</span>
     <div class="designs" id="designs"></div>
     <span class="eyebrow">CHOOSE YOUR STYLE · اختر النمط</span>
     <div class="scripts" id="scripts"></div>
-    <button class="primary" id="create" disabled>Create my name art <span>&#8599;</span></button>
+    <button class="primary" id="create" disabled>Create my dedication <span>&#8599;</span></button>
     <p class="err" id="err" hidden></p>
-    <small>English and Arabic names welcome. Works without internet.</small>
+    <small>Write in English or Arabic, up to 60 characters. Works without internet.</small>
   </section>
 
   <section class="panel" id="genPanel" hidden>
-    <span class="eyebrow">CREATING YOUR NAME ART</span>
-    <h1 id="genTitle">Setting your<br>name in gold.</h1>
+    <span class="eyebrow">CREATING YOUR DEDICATION</span>
+    <h1 id="genTitle">Setting your<br>words in gold.</h1>
     <div class="track"><i id="bar"></i></div>
     <p class="stepline" id="step">Preparing your design…</p>
     <p class="ar stepline" dir="rtl" id="stepAr">نجهّز تصميمك…</p>
@@ -236,13 +236,12 @@ body.bandMode .poster.live{animation-name:liveGlowBand}
 
   <aside class="rail">
     <img src="img/bia.webp" alt="Bahrain International Airport">
-    <img src="img/lockup.webp" alt="منورة بشوفتكم — اليوم الوطني السعودي">
+    <img src="img/lockup.webp" alt="كل عام والإمارات بخير — اليوم الوطني الإماراتي">
   </aside>
 </div>
 
 <div class="fx" id="fx"></div>
 <div class="flashFull"></div>
-<script src="names.js"></script>
 <script src="profanity.js"></script>
 <script src="app.js"></script>
 </body>
