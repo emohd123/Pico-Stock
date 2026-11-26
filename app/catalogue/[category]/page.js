@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import ProductCard from '@/components/storefront/ProductCard';
 import { useProducts } from '@/hooks/useProducts';
+import ProductsLoadError from '@/components/storefront/ProductsLoadError';
 import { useCart } from '@/lib/cartContext';
 import {
     filterProducts,
@@ -16,7 +17,7 @@ import {
 export default function CategoryPage() {
     const params = useParams();
     const category = params.category;
-    const { products, loading } = useProducts(category);
+    const { products, loading, error, retry } = useProducts(category);
     const [searchQuery, setSearchQuery] = useState('');
     const [availability, setAvailability] = useState('all');
     const [sortBy, setSortBy] = useState('name');
@@ -116,6 +117,8 @@ export default function CategoryPage() {
                     <div className="loading-page">
                         <div className="spinner"></div>
                     </div>
+                ) : error ? (
+                    <ProductsLoadError onRetry={retry} />
                 ) : sortedProducts.length === 0 ? (
                     <div className="empty-state">
                         <div className="empty-state-icon">{'\u{1F4E6}'}</div>

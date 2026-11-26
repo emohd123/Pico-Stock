@@ -64,6 +64,9 @@ export async function GET(request) {
         const isAdmin = token ? await verifyAdminSessionToken(token).catch(() => false) : false;
         return NextResponse.json(isAdmin ? withStock : withStock.map(({ costPrice, ...rest }) => rest));
     } catch (error) {
+        // Log the real cause (e.g. Supabase "exceed_db_size_quota") so it shows
+        // in Vercel runtime logs; the public response stays generic.
+        console.error('GET /api/products failed:', error?.message || error);
         return NextResponse.json({ error: 'Failed to fetch products' }, { status: 500 });
     }
 }

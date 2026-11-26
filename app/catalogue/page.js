@@ -6,6 +6,7 @@ import ProductCard from '@/components/storefront/ProductCard';
 import CatalogueScene from '@/components/storefront/CatalogueScene';
 import Icon from '@/components/storefront/Icon';
 import { useProducts } from '@/hooks/useProducts';
+import ProductsLoadError from '@/components/storefront/ProductsLoadError';
 import { useCart } from '@/lib/cartContext';
 import {
     filterProducts,
@@ -15,7 +16,7 @@ import {
 } from '@/lib/storefront/catalogue';
 
 export default function CataloguePage() {
-    const { products, loading } = useProducts();
+    const { products, loading, error, retry } = useProducts();
     const [activeCategory, setActiveCategory] = useState('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [availability, setAvailability] = useState('all');
@@ -141,6 +142,8 @@ export default function CataloguePage() {
                     <div className="loading-page">
                         <div className="spinner"></div>
                     </div>
+                ) : error ? (
+                    <ProductsLoadError onRetry={retry} />
                 ) : sorted.length === 0 ? (
                     <div className="empty-state">
                         <div className="empty-state-icon">{'\u{1F4E6}'}</div>
