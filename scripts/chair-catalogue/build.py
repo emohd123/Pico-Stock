@@ -61,6 +61,8 @@ def card(item):
     if item.get('code'):
         meta.append(f'<span class="ref">Ref. {esc(item["code"])}</span>')
     size = f'<div class="size"><span>Size</span>{esc(item["size"])}</div>' if item.get('size') else ''
+    if item.get('qty'):
+        size += f'<div class="size qty"><span>Qty</span><b>{item["qty"]:,}</b> pcs available</div>'
     return f'''
     <article class="card">
       <div class="photo"><img src="{img_data_uri(item["image"])}" alt=""></div>
@@ -144,7 +146,7 @@ def build_html(data):
           <div><span>Phone</span>{CONTACT_PHONE}</div>
           <div><span>Email</span>{CONTACT_EMAIL}</div>
         </div>
-        <p class="note">Photos are for reference. Finishes and colours may vary slightly between batches. Dimensions are approximate.</p>
+        <p class="note">Photos are for reference. Finishes and colours may vary slightly between batches. Dimensions are approximate. Quantities show our current stock as of {date.today().strftime('%d %B %Y')}; availability for your dates is confirmed with your quotation.</p>
       </div>
     </section>''')
 

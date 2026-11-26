@@ -4,47 +4,231 @@
       "title": "Executive & Meeting",
       "intro": "Leather and upholstered seating for offices, VIP lounges and meeting areas.",
       "items": [
-        { "code": "FEXECHRB", "name": "Executive Chair", "colour": "Black", "size": "H130 × D67 × W60 cm", "desc": "High-back leather chair with castors and chrome base.", "image": "public/products/osfam/FEXECHRB.jpg" },
-        { "code": "FVIPCHR1", "name": "VIP Armchair", "colour": "Black", "size": "H90 × D50 × W60 cm", "desc": "Black leather with black-silver wooden frame.", "image": "public/products/osfam/FVIPCHR1.jpg" },
-        { "code": "FVCHWHT1", "name": "Meeting Chair", "colour": "White", "size": "H93 × D60 × W55 cm", "desc": "Leather seat on a chrome frame.", "image": "public/products/osfam/FVCHWHT1.jpg" },
-        { "code": "FPVCCHRGRY", "name": "Meeting Chair", "colour": "Grey", "size": "H85 × D45 × W35 cm", "desc": "PVC seat and backrest with leather cushion, wooden legs.", "image": "public/products/osfam/FPVCCHRGRY.jpg" }
+        {
+          "code": "FEXECHRB",
+          "name": "Executive Chair",
+          "colour": "Black",
+          "size": "H130 × D67 × W60 cm",
+          "desc": "High-back leather chair with castors and chrome base.",
+          "image": "public/products/osfam/FEXECHRB.jpg",
+          "qty": 23
+        },
+        {
+          "code": "FVIPCHR1",
+          "name": "VIP Armchair",
+          "colour": "Black",
+          "size": "H90 × D50 × W60 cm",
+          "desc": "Black leather with black-silver wooden frame.",
+          "image": "public/products/osfam/FVIPCHR1.jpg",
+          "qty": 100
+        },
+        {
+          "code": "FVCHWHT1",
+          "name": "Meeting Chair",
+          "colour": "White",
+          "size": "H93 × D60 × W55 cm",
+          "desc": "Leather seat on a chrome frame.",
+          "image": "public/products/osfam/FVCHWHT1.jpg",
+          "qty": 9
+        },
+        {
+          "code": "FPVCCHRGRY",
+          "name": "Meeting Chair",
+          "colour": "Grey",
+          "size": "H85 × D45 × W35 cm",
+          "desc": "PVC seat and backrest with leather cushion, wooden legs.",
+          "image": "public/products/osfam/FPVCCHRGRY.jpg",
+          "qty": 36
+        }
       ]
     },
     {
       "title": "Stackable Chairs & Stools",
       "intro": "Practical seating for seminars, counters and high tables.",
       "items": [
-        { "code": "FVCHBLK1", "name": "Stackable Chair", "colour": "Black", "size": "H79 × D47 × W51 cm", "desc": "Polypropylene seat and backrest on a chrome frame.", "image": "public/products/osfam/FVCHBLK1.jpg" },
-        { "code": "FVCHBLU1", "name": "Stackable Chair", "colour": "Blue", "size": "H79 × D47 × W51 cm", "desc": "Polypropylene seat and backrest on a chrome frame.", "image": "public/products/osfam/FVCHBLU1.jpg" },
-        { "code": "FHSBLK01", "name": "High Stool", "colour": "Black", "size": "H89 × D39 cm", "desc": "Swivel leather cushion seat on a chrome base.", "image": "public/products/osfam/FHSBLK01.jpg" },
-        { "code": "FHSWHT05", "name": "High Stool", "colour": "White", "size": "H103 × D40 × W40 cm", "desc": "Swivel PVC seat and backrest with leather cushion, adjustable height, chrome legs.", "image": "public/products/osfam/FHSWHT05.jpg" }
+        {
+          "code": "FVCHBLK1",
+          "name": "Stackable Chair",
+          "colour": "Black",
+          "size": "H79 × D47 × W51 cm",
+          "desc": "Polypropylene seat and backrest on a chrome frame.",
+          "image": "public/products/osfam/FVCHBLK1.jpg",
+          "qty": 154
+        },
+        {
+          "code": "FVCHBLU1",
+          "name": "Stackable Chair",
+          "colour": "Blue",
+          "size": "H79 × D47 × W51 cm",
+          "desc": "Polypropylene seat and backrest on a chrome frame.",
+          "image": "public/products/osfam/FVCHBLU1.jpg",
+          "qty": 144
+        },
+        {
+          "code": "FHSBLK01",
+          "name": "High Stool",
+          "colour": "Black",
+          "size": "H89 × D39 cm",
+          "desc": "Swivel leather cushion seat on a chrome base.",
+          "image": "public/products/osfam/FHSBLK01.jpg",
+          "qty": 36
+        },
+        {
+          "code": "FHSWHT05",
+          "name": "High Stool",
+          "colour": "White",
+          "size": "H103 × D40 × W40 cm",
+          "desc": "Swivel PVC seat and backrest with leather cushion, adjustable height, chrome legs.",
+          "image": "public/products/osfam/FHSWHT05.jpg",
+          "qty": 24
+        }
       ]
     },
     {
       "title": "Lounge Armchairs",
       "intro": "Single-seat sofas for booth lounges, receptions and hospitality areas.",
       "items": [
-        { "code": "FSSSOFABLK1", "name": "Lounge Armchair", "colour": "Black", "size": "H68 × D68 × W83 cm", "desc": "Leather single-seat sofa with metal frame legs.", "image": "public/products/osfam/FSSSOFABLK1.jpg" },
-        { "code": "FSSOFADGREY", "name": "Lounge Armchair", "colour": "Dark Grey", "size": "H73 × D64 × W64 cm", "desc": "PU leather, dark with light grey, wooden legs.", "image": "public/products/osfam/FSSOFADGREY.jpg" },
-        { "code": "FSSOFABEIGE2", "name": "Lounge Armchair", "colour": "Beige", "size": "H75 × D75 cm", "desc": "PU leather on a black wooden base.", "image": "public/products/osfam/FSSOFABEIGE2.jpg" },
-        { "code": "FSSOFABEIGE3", "name": "Lounge Armchair", "colour": "Beige", "size": "H88 × D92 × W97 cm", "desc": "Fabric upholstery with wooden legs.", "image": "public/products/osfam/FSSOFABEIGE3.jpg" },
-        { "code": "FSSOFAWHT3", "name": "Lounge Armchair", "colour": "White", "size": "H72 × D75 × W78 cm", "desc": "Polyester fibre fabric upholstery.", "image": "public/products/osfam/FSSOFAWHT3.jpg" },
-        { "code": "FSSOFABW", "name": "Lounge Armchair", "colour": "Black & White", "size": "H72 × D75 × W78 cm", "desc": "Polyester fibre fabric upholstery.", "image": "public/products/osfam/FSSOFABW.jpg" }
+        {
+          "code": "FSSSOFABLK1",
+          "name": "Lounge Armchair",
+          "colour": "Black",
+          "size": "H68 × D68 × W83 cm",
+          "desc": "Leather single-seat sofa with metal frame legs.",
+          "image": "public/products/osfam/FSSSOFABLK1.jpg",
+          "qty": 16
+        },
+        {
+          "code": "FSSOFADGREY",
+          "name": "Lounge Armchair",
+          "colour": "Dark Grey",
+          "size": "H73 × D64 × W64 cm",
+          "desc": "PU leather, dark with light grey, wooden legs.",
+          "image": "public/products/osfam/FSSOFADGREY.jpg",
+          "qty": 500
+        },
+        {
+          "code": "FSSOFABEIGE2",
+          "name": "Lounge Armchair",
+          "colour": "Beige",
+          "size": "H75 × D75 cm",
+          "desc": "PU leather on a black wooden base.",
+          "image": "public/products/osfam/FSSOFABEIGE2.jpg",
+          "qty": 4
+        },
+        {
+          "code": "FSSOFABEIGE3",
+          "name": "Lounge Armchair",
+          "colour": "Beige",
+          "size": "H88 × D92 × W97 cm",
+          "desc": "Fabric upholstery with wooden legs.",
+          "image": "public/products/osfam/FSSOFABEIGE3.jpg",
+          "qty": 10
+        },
+        {
+          "code": "FSSOFAWHT3",
+          "name": "Lounge Armchair",
+          "colour": "White",
+          "size": "H72 × D75 × W78 cm",
+          "desc": "Polyester fibre fabric upholstery.",
+          "image": "public/products/osfam/FSSOFAWHT3.jpg",
+          "qty": 4
+        },
+        {
+          "code": "FSSOFABW",
+          "name": "Lounge Armchair",
+          "colour": "Black & White",
+          "size": "H72 × D75 × W78 cm",
+          "desc": "Polyester fibre fabric upholstery.",
+          "image": "public/products/osfam/FSSOFABW.jpg",
+          "qty": 4
+        }
       ]
     },
     {
       "title": "Café & Dining Chairs",
       "intro": "Characterful chairs for cafés, banquets, gala dinners and themed spaces.",
       "items": [
-        { "code": "", "name": "Banquet Chair", "colour": "Black", "size": "", "desc": "Black banquet chair with upholstered seat.", "image": "public/event-studio/furniture/photos/wh-banquet-chair.jpg" },
-        { "code": "", "name": "Wishbone Chair", "colour": "Natural Wood", "size": "", "desc": "Light wood wishbone chair with woven seat.", "image": "public/event-studio/furniture/photos/wh-wishbone-chair.jpg" },
-        { "code": "", "name": "Curve Back Chair", "colour": "Walnut", "size": "", "desc": "Walnut frame with curved upholstered back.", "image": "public/event-studio/furniture/photos/wh-curve-back-chair.jpg" },
-        { "code": "", "name": "Wooden Chair", "colour": "Natural Wood", "size": "", "desc": "Cross-back wooden café chair.", "image": "public/event-studio/furniture/photos/wh-wooden-chair.jpg" },
-        { "code": "", "name": "White Rattan Back Chair", "colour": "White", "size": "", "desc": "White chair with rattan back panel.", "image": "public/event-studio/furniture/photos/wh-white-rattan-back-chair.jpg" },
-        { "code": "", "name": "Outdoor Weaved Chair", "colour": "Natural", "size": "", "desc": "Bistro-style outdoor chair with woven back and seat.", "image": "public/event-studio/furniture/photos/wh-outdoor-weaved-chair.jpg" },
-        { "code": "", "name": "Cove Chair", "colour": "Cream", "size": "", "desc": "Rounded upholstered cove chair.", "image": "public/event-studio/furniture/photos/wh-cove-chair.jpg" },
-        { "code": "", "name": "Leaf Pouffe Chair", "colour": "Upholstered", "size": "", "desc": "Leaf-shaped upholstered pouffe chair.", "image": "public/event-studio/furniture/photos/wh-leaf-pouffe-chair.jpg" },
-        { "code": "", "name": "Traditional Arabic Chair", "colour": "Carved Wood", "size": "", "desc": "Carved traditional Arabic bench seat.", "image": "public/event-studio/furniture/photos/wh-traditional-arabic-chair.jpg" }
+        {
+          "code": "",
+          "name": "Banquet Chair",
+          "colour": "Black",
+          "size": "",
+          "desc": "Black banquet chair with upholstered seat.",
+          "image": "public/event-studio/furniture/photos/wh-banquet-chair.jpg",
+          "qty": 100
+        },
+        {
+          "code": "",
+          "name": "Wishbone Chair",
+          "colour": "Natural Wood",
+          "size": "",
+          "desc": "Light wood wishbone chair with woven seat.",
+          "image": "public/event-studio/furniture/photos/wh-wishbone-chair.jpg",
+          "qty": 84
+        },
+        {
+          "code": "",
+          "name": "Curve Back Chair",
+          "colour": "Walnut",
+          "size": "",
+          "desc": "Walnut frame with curved upholstered back.",
+          "image": "public/event-studio/furniture/photos/wh-curve-back-chair.jpg",
+          "qty": 100
+        },
+        {
+          "code": "",
+          "name": "Wooden Chair",
+          "colour": "Natural Wood",
+          "size": "",
+          "desc": "Cross-back wooden café chair.",
+          "image": "public/event-studio/furniture/photos/wh-wooden-chair.jpg",
+          "qty": 70
+        },
+        {
+          "code": "",
+          "name": "White Rattan Back Chair",
+          "colour": "White",
+          "size": "",
+          "desc": "White chair with rattan back panel.",
+          "image": "public/event-studio/furniture/photos/wh-white-rattan-back-chair.jpg",
+          "qty": 100
+        },
+        {
+          "code": "",
+          "name": "Outdoor Weaved Chair",
+          "colour": "Natural",
+          "size": "",
+          "desc": "Bistro-style outdoor chair with woven back and seat.",
+          "image": "public/event-studio/furniture/photos/wh-outdoor-weaved-chair.jpg",
+          "qty": 14
+        },
+        {
+          "code": "",
+          "name": "Cove Chair",
+          "colour": "Cream",
+          "size": "",
+          "desc": "Rounded upholstered cove chair.",
+          "image": "public/event-studio/furniture/photos/wh-cove-chair.jpg",
+          "qty": 10
+        },
+        {
+          "code": "",
+          "name": "Leaf Pouffe Chair",
+          "colour": "Upholstered",
+          "size": "",
+          "desc": "Leaf-shaped upholstered pouffe chair.",
+          "image": "public/event-studio/furniture/photos/wh-leaf-pouffe-chair.jpg",
+          "qty": 16
+        },
+        {
+          "code": "",
+          "name": "Traditional Arabic Chair",
+          "colour": "Carved Wood",
+          "size": "",
+          "desc": "Carved traditional Arabic bench seat.",
+          "image": "public/event-studio/furniture/photos/wh-traditional-arabic-chair.jpg",
+          "qty": 2
+        }
       ]
     }
   ]

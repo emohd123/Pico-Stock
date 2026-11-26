@@ -157,17 +157,17 @@ html, body {
   break-inside: avoid;
 }
 .photo {
-  flex: 0 0 44mm;
+  flex: 0 0 41mm;
   background: var(--tile);
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.photo img { max-width: 84%; max-height: 40mm; object-fit: contain; mix-blend-mode: multiply; }
+.photo img { max-width: 84%; max-height: 37mm; object-fit: contain; mix-blend-mode: multiply; }
 /* Pages with four or fewer chairs: two taller rows with bigger photos. */
 .grid.roomy { grid-auto-rows: 104mm; gap: 7mm 6mm; }
-.grid.roomy .photo { flex-basis: 72mm; }
-.grid.roomy .photo img { max-height: 66mm; }
+.grid.roomy .photo { flex-basis: 64mm; }
+.grid.roomy .photo img { max-height: 58mm; }
 .grid.roomy .info { padding-top: 4.5mm; }
 .grid.roomy .info h3 { font-size: 12.5pt; }
 .grid.roomy .info p { font-size: 9pt; }
@@ -195,6 +195,8 @@ html, body {
   text-transform: uppercase;
   color: var(--muted);
 }
+.size.qty { margin-top: 0.8mm; color: #4f575c; }
+.size.qty b { color: var(--teal-dark); font-weight: 700; }
 .info p { margin-top: 1.4mm; font-size: 8.3pt; line-height: 1.4; color: #4f575c; }
 
 .page-foot {
