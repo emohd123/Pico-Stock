@@ -6,7 +6,8 @@ quantity for one full meeting. Run from the repo root:
 
     python scripts/gcc-price-list/build.py
 """
-import base64, json, os, subprocess, datetime, html
+import base64, io, json, os, subprocess, datetime, html
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,6 +28,27 @@ def data_uri(rel):
         return 'data:image/png;base64,' + base64.b64encode(f.read()).decode()
 
 
+def thumb_uri(rel, box=220):
+    """Item photo shrunk to a small JPEG on white, so the PDF stays light."""
+    if not rel:
+        return None
+    p = os.path.join(ROOT, 'public', rel.lstrip('/'))
+    if not os.path.exists(p):
+        return None
+    im = Image.open(p)
+    if im.mode in ('RGBA', 'LA', 'P'):
+        im = im.convert('RGBA')
+        bg = Image.new('RGB', im.size, 'white')
+        bg.paste(im, mask=im.split()[-1])
+        im = bg
+    else:
+        im = im.convert('RGB')
+    im.thumbnail((box, box))
+    buf = io.BytesIO()
+    im.save(buf, 'JPEG', quality=82)
+    return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+
+
 def main():
     with open(os.path.join(HERE, 'items.json'), encoding='utf-8') as f:
         items = [i for i in json.load(f) if i.get('active', True)]
@@ -41,18 +63,20 @@ def main():
             continue
         sub = sum(i['unit_price_fils'] * i['default_qty'] for i in group)
         grand += sub
-        rows.append(f'<tr class="cat"><td colspan="6">{html.escape(cat)}</td></tr>')
+        rows.append(f'<tr class="cat"><td colspan="7">{html.escape(cat)}</td></tr>')
         for i in group:
             line = i['unit_price_fils'] * i['default_qty']
             fixed = ' <span class="fix">fixed</span>' if i['qty_fixed'] else ''
+            uri = thumb_uri(i.get('image'))
+            pic = f'<img src="{uri}">' if uri else '<div class="noimg">No photo</div>'
             rows.append(
-                f'<tr><td class="no">{i["item_no"]}</td>'
+                f'<tr><td class="no">{i["item_no"]}</td><td class="im">{pic}</td>'
                 f'<td><div class="nm">{html.escape(i["name"])}</div><div class="ds">{html.escape(i["description"])}</div></td>'
                 f'<td class="c">{html.escape(i["unit"])}</td>'
                 f'<td class="r">{bhd(i["unit_price_fils"])}</td>'
                 f'<td class="c q">{i["default_qty"]:,}{fixed}</td>'
                 f'<td class="r">{bhd(line)}</td></tr>')
-        rows.append(f'<tr class="sub"><td colspan="5">Subtotal — {html.escape(cat)}</td><td class="r">{bhd(sub)}</td></tr>')
+        rows.append(f'<tr class="sub"><td colspan="6">Subtotal — {html.escape(cat)}</td><td class="r">{bhd(sub)}</td></tr>')
 
     page = f"""<!doctype html><html><head><meta charset="utf-8">
 <style>
@@ -70,6 +94,9 @@ thead {{ display: table-header-group; }}
 td {{ padding: 5px 6px; border-bottom: 1px solid #e3e6e6; vertical-align: top; }}
 tr {{ page-break-inside: avoid; }}
 td.no {{ color: #75787B; width: 26px; }}
+td.im {{ width: 66px; padding: 4px 4px; }}
+td.im img {{ width: 58px; height: 46px; object-fit: contain; display: block; border-radius: 4px; background: #fff; }}
+.noimg {{ width: 58px; height: 46px; border-radius: 4px; background: #f3f4f3; color: #a0a4a7; font-size: 6.5pt; display: flex; align-items: center; justify-content: center; }}
 .nm {{ font-weight: 600; }} .ds {{ color: #75787B; font-size: 7.8pt; margin-top: 1px; }}
 .c {{ text-align: center; white-space: nowrap; }} .r {{ text-align: right; white-space: nowrap; }}
 th.c {{ text-align: center; }} th.r {{ text-align: right; }}
@@ -84,10 +111,10 @@ tr.grand td {{ background: #00857A; color: #fff; font-weight: 700; font-size: 10
 <h1>GCC Ministry Meetings — Item Price List</h1>
 <div class="meta">Fixed tender prices in Bahraini Dinar (BHD) · {len(items)} items · Issued {today}</div>
 <table>
-<thead><tr><th>#</th><th>Item &amp; specification</th><th class="c">Unit</th><th class="r">Unit price (BHD)</th><th class="c">Max qty</th><th class="r">Max total (BHD)</th></tr></thead>
+<thead><tr><th>#</th><th></th><th>Item &amp; specification</th><th class="c">Unit</th><th class="r">Unit price (BHD)</th><th class="c">Max qty</th><th class="r">Max total (BHD)</th></tr></thead>
 <tbody>
 {''.join(rows)}
-<tr class="grand"><td colspan="5">Full meeting at max quantities</td><td class="r">{bhd(grand)}</td></tr>
+<tr class="grand"><td colspan="6">Full meeting at max quantities</td><td class="r">{bhd(grand)}</td></tr>
 </tbody></table>
 <div class="note">Max qty = the tender quantity for one full meeting. Items marked <b>FIXED</b> are quoted at that exact quantity.
 Unit prices are fixed; the total is quoted per quotation from the quantities actually requested.</div>

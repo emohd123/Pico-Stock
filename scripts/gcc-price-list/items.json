@@ -9,7 +9,8 @@
   "unit_price_fils": 1120000,
   "qty_fixed": true,
   "sort_order": 0,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-1-3.jpg"
  },
  {
   "item_no": 2,
@@ -21,7 +22,8 @@
   "unit_price_fils": 700000,
   "qty_fixed": true,
   "sort_order": 1,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-2.png"
  },
  {
   "item_no": 3,
@@ -33,7 +35,8 @@
   "unit_price_fils": 133000,
   "qty_fixed": true,
   "sort_order": 2,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-1-3.jpg"
  },
  {
   "item_no": 4,
@@ -45,7 +48,8 @@
   "unit_price_fils": 50000,
   "qty_fixed": false,
   "sort_order": 3,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-4.png"
  },
  {
   "item_no": 5,
@@ -57,7 +61,8 @@
   "unit_price_fils": 15000,
   "qty_fixed": false,
   "sort_order": 4,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-5.jpg"
  },
  {
   "item_no": 6,
@@ -69,7 +74,8 @@
   "unit_price_fils": 2600000,
   "qty_fixed": false,
   "sort_order": 5,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-6.jpg"
  },
  {
   "item_no": 7,
@@ -81,7 +87,8 @@
   "unit_price_fils": 60000,
   "qty_fixed": false,
   "sort_order": 6,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-7.png"
  },
  {
   "item_no": 8,
@@ -93,7 +100,8 @@
   "unit_price_fils": 55000,
   "qty_fixed": false,
   "sort_order": 7,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-8.png"
  },
  {
   "item_no": 9,
@@ -105,7 +113,8 @@
   "unit_price_fils": 30000,
   "qty_fixed": false,
   "sort_order": 8,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-8-9.png"
  },
  {
   "item_no": 39,
@@ -117,7 +126,8 @@
   "unit_price_fils": 60000,
   "qty_fixed": false,
   "sort_order": 9,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-19-39.png"
  },
  {
   "item_no": 40,
@@ -129,7 +139,8 @@
   "unit_price_fils": 7500,
   "qty_fixed": false,
   "sort_order": 10,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-40.png"
  },
  {
   "item_no": 10,
@@ -141,7 +152,8 @@
   "unit_price_fils": 350000,
   "qty_fixed": true,
   "sort_order": 11,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-10.png"
  },
  {
   "item_no": 11,
@@ -153,7 +165,8 @@
   "unit_price_fils": 60000,
   "qty_fixed": false,
   "sort_order": 12,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-11-12.jpg"
  },
  {
   "item_no": 12,
@@ -165,7 +178,8 @@
   "unit_price_fils": 85000,
   "qty_fixed": false,
   "sort_order": 13,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-11-12.jpg"
  },
  {
   "item_no": 13,
@@ -177,7 +191,8 @@
   "unit_price_fils": 6000,
   "qty_fixed": false,
   "sort_order": 14,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-14.jpg"
  },
  {
   "item_no": 14,
@@ -189,7 +204,8 @@
   "unit_price_fils": 3000,
   "qty_fixed": false,
   "sort_order": 15,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-14.jpg"
  },
  {
   "item_no": 25,
@@ -201,7 +217,8 @@
   "unit_price_fils": 10000,
   "qty_fixed": false,
   "sort_order": 16,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-25-26.png"
  },
  {
   "item_no": 26,
@@ -213,7 +230,8 @@
   "unit_price_fils": 10000,
   "qty_fixed": false,
   "sort_order": 17,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-26.png"
  },
  {
   "item_no": 15,
@@ -225,7 +243,8 @@
   "unit_price_fils": 840000,
   "qty_fixed": true,
   "sort_order": 18,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-15.png"
  },
  {
   "item_no": 16,
@@ -237,7 +256,8 @@
   "unit_price_fils": 8300000,
   "qty_fixed": true,
   "sort_order": 19,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-16.jpg"
  },
  {
   "item_no": 17,
@@ -249,7 +269,8 @@
   "unit_price_fils": 258000,
   "qty_fixed": false,
   "sort_order": 20,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-17.png"
  },
  {
   "item_no": 18,
@@ -261,7 +282,8 @@
   "unit_price_fils": 95000,
   "qty_fixed": true,
   "sort_order": 21,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-18.png"
  },
  {
   "item_no": 19,
@@ -273,7 +295,8 @@
   "unit_price_fils": 45000,
   "qty_fixed": false,
   "sort_order": 22,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-19-39.png"
  },
  {
   "item_no": 20,
@@ -285,7 +308,8 @@
   "unit_price_fils": 75000,
   "qty_fixed": false,
   "sort_order": 23,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-20.png"
  },
  {
   "item_no": 21,
@@ -297,7 +321,8 @@
   "unit_price_fils": 1420000,
   "qty_fixed": false,
   "sort_order": 24,
-  "active": true
+  "active": true,
+  "image": null
  },
  {
   "item_no": 22,
@@ -309,7 +334,8 @@
   "unit_price_fils": 3500,
   "qty_fixed": false,
   "sort_order": 25,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-22.png"
  },
  {
   "item_no": 23,
@@ -321,7 +347,8 @@
   "unit_price_fils": 2800,
   "qty_fixed": false,
   "sort_order": 26,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-23.png"
  },
  {
   "item_no": 24,
@@ -333,7 +360,8 @@
   "unit_price_fils": 35000,
   "qty_fixed": false,
   "sort_order": 27,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-24.png"
  },
  {
   "item_no": 27,
@@ -345,7 +373,8 @@
   "unit_price_fils": 15,
   "qty_fixed": false,
   "sort_order": 28,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-27.png"
  },
  {
   "item_no": 28,
@@ -357,7 +386,8 @@
   "unit_price_fils": 440,
   "qty_fixed": false,
   "sort_order": 29,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-28.png"
  },
  {
   "item_no": 29,
@@ -369,7 +399,8 @@
   "unit_price_fils": 3000,
   "qty_fixed": false,
   "sort_order": 30,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-29.png"
  },
  {
   "item_no": 30,
@@ -381,7 +412,8 @@
   "unit_price_fils": 2200,
   "qty_fixed": false,
   "sort_order": 31,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-30.png"
  },
  {
   "item_no": 31,
@@ -393,7 +425,8 @@
   "unit_price_fils": 7800,
   "qty_fixed": false,
   "sort_order": 32,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-31.png"
  },
  {
   "item_no": 32,
@@ -405,7 +438,8 @@
   "unit_price_fils": 300,
   "qty_fixed": false,
   "sort_order": 33,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-32.jpg"
  },
  {
   "item_no": 33,
@@ -417,7 +451,8 @@
   "unit_price_fils": 35000,
   "qty_fixed": false,
   "sort_order": 34,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-24.png"
  },
  {
   "item_no": 34,
@@ -429,7 +464,8 @@
   "unit_price_fils": 10000,
   "qty_fixed": false,
   "sort_order": 35,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-34.png"
  },
  {
   "item_no": 35,
@@ -441,7 +477,8 @@
   "unit_price_fils": 35000,
   "qty_fixed": false,
   "sort_order": 36,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-35.png"
  },
  {
   "item_no": 36,
@@ -453,7 +490,8 @@
   "unit_price_fils": 420000,
   "qty_fixed": false,
   "sort_order": 37,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-36.png"
  },
  {
   "item_no": 37,
@@ -465,7 +503,8 @@
   "unit_price_fils": 130000,
   "qty_fixed": false,
   "sort_order": 38,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-37.png"
  },
  {
   "item_no": 38,
@@ -477,7 +516,8 @@
   "unit_price_fils": 1000000,
   "qty_fixed": true,
   "sort_order": 39,
-  "active": true
+  "active": true,
+  "image": null
  },
  {
   "item_no": 41,
@@ -489,6 +529,7 @@
   "unit_price_fils": 75000,
   "qty_fixed": false,
   "sort_order": 40,
-  "active": true
+  "active": true,
+  "image": "/ministry-items/item-41.jpg"
  }
 ]
